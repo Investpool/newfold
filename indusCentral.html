@@ -1,135 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
+    <title>Industries in Central Region - NEWSBOX</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-      crossorigin="anonymous"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link
-      rel="icon"
-      type="image/jpg"
-      href="https://newsboxgh.com/images/croppedfav.jpg"
-    />
-    <title>newsbox</title>
+    <link rel="stylesheet" href="style.css" />
     <style>
-      .show_factory {
-        flex-direction: column;
-        margin-top: 6px;
+      /* Only for industry cards - add this once to style.css later */
+      .indus-page {
+        padding: 10px;
       }
-      .factory1,
-      .factory2,
-      .factory3 {
+      .indus-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 10px 0 16px;
+        text-transform: uppercase;
+      }
+      .factory-card {
         display: flex;
-        border: 2px solid blanchedalmond;
-        border-radius: 8px;
-        box-shadow:  rgba(0, 0, 0, 0.75);
-        -webkit-box-shadow: 3px 3px 5px 0px rgba(0, 0, 0, 0.75);
-        -moz-box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
+        gap: 14px;
+        align-items: flex-start;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       }
-      .coImg {
-        margin-right: 6px;
+      .factory-card img {
+        width: 280px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
       }
-      .coImg img {
-        border-radius: 8px 0px 0px 8px;
+      .factory-card h4 {
+        color: #1a6cff;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        text-transform: uppercase;
       }
-      .co_Name {
-        color: blue;
+      .factory-card p {
+        margin: 2px 0;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.4;
+      }
+      .factory-card .product {
+        font-weight: 600;
+        color: #000;
+      }
+      .back-link {
+        display: inline-block;
+        margin: 10px 0;
+        color: #1a6cff;
+        text-decoration: none;
         font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        .factory-card {
+          flex-direction: column;
+        }
+        .factory-card img {
+          width: 100%;
+          height: 190px;
+        }
       }
     </style>
   </head>
   <body>
     <div class="container">
-        <h3 style="font-size: medium;">INDUSTRIES LOCATED IN CENTRAL REGION</h3>
-      <div class="show_factory">
-        <div class="factory1">
-          <div class="coImg">
-            <img src="images/artgrain.png" height="120" width="220" />
-          </div>
-          <div class="co_details">
-            <span class="co_Name" style="font-size: 12px"
-              >ARTGRAIN FEEDS Co.</span
-            ><br />
-            <span class="co_District" style="font-size: 12px"
-              >Awutu Senya West</span
-            ><br />
-            <span class="co_Community" style="font-size: 12px">Aberful</span
-            ><br />
-            <span class="co_Products" style="font-size: 12px">Feed Mash</span>
-          </div>
-        </div>
-        <hr />
-        <div class="factory2">
-          <div class="coImg">
-            <img src="images/photo7.webp" height="120" width="220" />
-          </div>
-          <div class="co_details">
-            <span class="co_Name" style="font-size: 12px">GN ELECTRONICS</span
-            ><br />
-            <span class="co_District" style="font-size: 12px">KEEA</span><br />
-            <span class="co_Community" style="font-size: 12px">Elmina</span
-            ><br />
-            <span class="co_Products" style="font-size: 12px"
-              >Circuit Boards</span
-            >
-          </div>
-        </div>
-        <hr />
-        <div class="factory3">
-          <div class="coImg">
-            <img src="images/gas.webp" height="120" width="220" />
-          </div>
-          <div class="co_details">
-            <span class="co_Name" style="font-size: 12px"
-              >APPEB Cylinder Co.</span
-            ><br />
-            <span class="co_District" style="font-size: 12px"
-              >Awutu Senya West</span
-            ><br />
-            <span class="co_Community" style="font-size: 12px">Chochoe</span
-            ><br />
-            <span class="co_Products" style="font-size: 12px"
-              >Gas cylinders</span
-            >
-          </div>
-        </div>
-        <p>...to be updated soon</p>
-        <div class="adsCircle">
-          <script type="text/javascript">
-            if (typeof atAsyncOptions !== "object") var atAsyncOptions = [];
-            atAsyncOptions.push({
-              key: "7c27def5abdf78f6ccb2c6c0a1affd1a",
-              format: "js",
-              async: true,
-              container: "atContainer-7c27def5abdf78f6ccb2c6c0a1affd1a",
-              params: {},
-            });
-            var script = document.createElement("script");
-            script.type = "text/javascript";
-            script.async = true;
-            script.src =
-              "http" +
-              (location.protocol === "https:" ? "s" : "") +
-              "://obtainanticipate.com/7c27def5abdf78f6ccb2c6c0a1affd1a/invoke.js";
-            document.getElementsByTagName("head")[0].appendChild(script);
-          </script>
+      <a href="index.html" class="back-link">← Back to Home</a>
 
-          <div id="atContainer-7c27def5abdf78f6ccb2c6c0a1affd1a"></div>
+      <div class="indus-page">
+        <h3 class="indus-title">Industries Located in Central Region</h3>
+        <div class="factory-card">
+          <img src="images/artgrain.png" alt="" />
+          <div>
+            <h4>ARTGRAIN FEEDS Co.</h4>
+            <p>Awutu Senya</p>
+            <p>Aberful</p>
+            <p class="product">Feed Mash</p>
+          </div>
+        </div>
+
+        <div class="factory-card">
+          <img src="images/photo7.webp" alt="" />
+          <div>
+            <h4>GN Electronics Ltd</h4>
+            <p>KEEA</p>
+            <p>Elmina</p>
+            <p class="product">Circuit Boards</p>
+          </div>
+        </div>
+        <div class="factory-card">
+          <img src="images/gas.webp" alt="" />
+          <div>
+            <h4>APPEB Cylinder Co.</h4>
+            <p>Awutu Senya</p>
+            <p>Chochoe</p>
+            <p class="product">Gas Cylinders</p>
+          </div>
+        </div>
+        <p style="font-size: 14px; color: #666; margin-top: 10px">
+          ...to be updated soon
+        </p>
+
+        <div class="footers" style="margin-top: 20px">
+          <p>
+            &copy;2025 NEWSBOX Ghana. All Rights Reserved
+            <a href="about.html">About Us</a> ||
+            <a href="privacy-policy.html">Privacy Policy</a>
+          </p>
         </div>
       </div>
     </div>
-    
   </body>
 </html>

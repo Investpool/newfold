@@ -19,115 +19,84 @@
       crossorigin="anonymous"
     />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: lavender; }
+  img { max-width: 100%; height: auto; display: block; }
+  .container { background: white; max-width: 1200px; width: 100%; margin: 0 auto; padding: 10px; }
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+  hr { height: 4px; background: rgb(8,62,180); border: none; }
 
-      hr {
-        height: 4px;
-        background-color: rgb(8, 62, 180);
-        border: none;
-      }
-      a {
-        color: rgb(241, 241, 247);
-        background-color: black;
-        color: white;
-        border: 2px solid yellow;
-        border-radius: 5px;
-        padding: 2px;
-        font-size: small;
-        text-decoration: none;
-        margin-bottom: 15px;
-        font-weight: 600;
-      }
-      .regions {
-        padding: 5px;
-      }
-      .grOne {
-        margin-bottom: 20px;
-      }
-      .grTwo {
-        margin-bottom: 20px;
-      }
-      .grThree {
-        margin-bottom: 0px;
-      }
+  /* HERO - was height:350px fixed */
+  .regionWrapper {
+    background-image: url(images/central.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 16px;
+    min-height: 350px; /* min, not fixed */
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .region h3 { color: white; text-shadow: 2px 2px 4px #000; font-weight: 800; }
+  .regionsWrapper h4 { color: white; text-shadow: 1px 1px 3px #000; margin-bottom: 10px; }
 
-      @media screen and (max-width: 375px) {
-        a {
-          color: rgb(240, 240, 245);
-          text-decoration: none;
-          padding: 2px;
-          margin-bottom: 5px;
-          font-size: medium;
-          font-weight: 300;
-        }
-      }
-      .regionWrapper {
-        background-image: url(images/central.webp);
-        background-size: cover;
-        height: 350px;
-        padding: 5px;
-        margin: 5px;
-      }
-      .districtsCentral {
-        color: white;
-      }
-      .regionsWrapper {
-        color: white;
-        margin: 2px;
-        padding: 3px;
-      }
-      .notify {
-        padding: 16px;
-        box-shadow: 10px 10px 5px -16px rgba(39, 38, 38, 1.68);
-      }
-      .notify p {
-        line-height: 14px;
-        background-color: rgb(179, 12, 12);
-        color: aliceblue;
-        font-size: 13px;
-        padding: 10px;
-      }
-      .writeup {
-        padding: 15px;
-      }
-      .cycle {
-        margin: 10px;
-      }
-      .writeup p {
-        background-color: rgb(241, 218, 115);
-        font-size: medium;
-        border-radius: 3px;
-        padding: 7px;
-      }
-      body {
-        background-color: lavender;
-      }
-      .container {
-        background-color: white;
-      }
-      .adsCircle {
-        float: left;
-        margin-right: 8px;
-      }
-      .food img {
-        margin-left: 10px;
-        filter: brightness(1.3);
-        margin-bottom: 10px;
-        box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-        -webkit-box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-        -moz-box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-      }
-      .food h3 {
-        font-size: 15px;
-        margin-left: 10px;
-      }
-    </style>
+  /* DISTRICT BUTTONS - THIS IS THE FIX */
+  .regionsWrapper {
+    display: flex;
+    flex-wrap: wrap; /* was no wrap = overflow */
+    gap: 6px;
+  }
+  /* Only district links, NOT every <a> on page */
+  a.districts {
+    color: white;
+    background: black;
+    border: 2px solid yellow;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  a.districts:hover { background: #222; color: #ffe600; }
+
+  .notify { padding: 16px; }
+  .notify p {
+    line-height: 1.5;
+    background: rgb(179,12,12);
+    color: aliceblue;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 5px;
+  }
+
+  /* Was float:left - breaks on mobile */
+  .firstWrite { display: flex; flex-wrap: wrap; gap: 12px; }
+  .adsCircle { flex: 0 0 auto; max-width: 100%; }
+  .writeup { flex: 1 1 300px; min-width: 0; }
+  .writeup p { background: rgb(247,250,252); border-radius: 5px; padding: 12px; line-height: 1.6; }
+
+  .food { margin-top: 16px; }
+  .food h3 { margin-bottom: 10px; font-size: 18px; }
+  .food img {
+    width: 100%; max-width: 420px; height: auto; /* was 300x300 fixed */
+    filter: brightness(1.1);
+    border-radius: 6px;
+    box-shadow: 0 8px 16px rgba(0,0,0,.25);
+  }
+
+  /* One breakpoint */
+  @media (max-width: 768px) {
+    .container { padding: 8px; }
+    .regionWrapper { min-height: 0; padding: 12px; }
+    a.districts { font-size: 12px; padding: 5px 8px; }
+    .notify p { font-size: 13px; }
+  }
+</style>
   </head>
   <body>
     <div class="container">

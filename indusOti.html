@@ -1,32 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link
-      rel="icon"
-      type="image/jpg"
-      href="https://newsboxgh.com/images/croppedfav.jpg"
-    />
-    <title>Document</title>
+  <title>Industries in Oti Region - NEWSBOX</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .indus-page { padding: 10px; }
+    .indus-title { font-size: 20px; font-weight: 800; margin: 10px 0 16px; text-transform: uppercase; }
+    .factory-card { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .factory-card img { width: 280px; height: 170px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+    .factory-card h4 { color: #1a6cff; font-size: 17px; font-weight: 800; margin-bottom: 6px; text-transform: uppercase; }
+    .factory-card p { margin: 2px 0; font-size: 14px; color: #333; line-height: 1.4; }
+    .factory-card .product { font-weight: 600; color: #000; }
+    .back-link { display: inline-block; margin: 10px 0; color: #1a6cff; text-decoration: none; font-weight: 700; }
+    @media (max-width: 768px) { .factory-card { flex-direction: column; } .factory-card img { width: 100%; height: 190px; } }
+  </style>
 </head>
 <body>
-    <div class="container">
-      <p>...to be updated soon</p>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Home</a>
+    <div class="indus-page">
+      <h3 class="indus-title">Industries Located in Oti Region</h3>
+      <div class="factory-card">
+        <img src="images/chglobal.jpg" alt="CH Global yam factory in Addo Nkwanta" />
+        <div><h4>CH Global Ltd</h4><p>Krachi East</p><p>Addo Nkwanta</p><p class="product">Yam to Frozen Chips / Yam Balls</p><p>$10m factory. Processes 120 yams per hour into frozen yam chips and yam balls for export.</p></div>
+      </div>
+      <div class="factory-card">
+        <img src="images/cassava-oti.jpg" alt="Cassava in Oti" />
+        <div><h4>Oti Cassava Processing</h4><p>Krachi West</p><p>Kete Krachi</p><p class="product">Cassava Starch / Gari</p><p>Cassava from Oti farms processed into gari and starch for Volta and Eastern markets.</p></div>
+      </div>
+      <div class="factory-card">
+        <img src="images/timber-oti.jpg" alt="Timber in Oti" />
+        <div><h4>Oti Timber Processing</h4><p>Nkwanta South</p><p>Nkwanta</p><p class="product">Timber / Lumber</p><p>Sawmills in Nkwanta process timber into lumber for building and furniture.</p></div>
+      </div>
+      <p style="font-size:14px; color:#666;">...to be updated soon</p>
+      <div class="footers" style="margin-top:20px;"><p>&copy;2025 NEWSBOX Ghana. All Rights Reserved <a href="about.html">About Us</a> || <a href="privacy-policy.html">Privacy Policy</a></p></div>
     </div>
+  </div>
 </body>
 </html>

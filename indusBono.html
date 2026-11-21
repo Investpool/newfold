@@ -1,32 +1,147 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
+  <head>
+    <title>Industries in Bono Region - NEWSBOX</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-      crossorigin="anonymous"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link
-      rel="icon"
-      type="image/jpg"
-      href="https://newsboxgh.com/images/croppedfav.jpg"
-    />
-    <title>Document</title>
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .indus-page {
+        padding: 10px;
+      }
+      .indus-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin: 10px 0 16px;
+        text-transform: uppercase;
+      }
+      .factory-card {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .factory-card img {
+        width: 280px;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+      }
+      .factory-card h4 {
+        color: #1a6cff;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+      }
+      .factory-card p {
+        margin: 2px 0;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.4;
+      }
+      .factory-card .product {
+        font-weight: 600;
+        color: #000;
+      }
+      .back-link {
+        display: inline-block;
+        margin: 10px 0;
+        color: #1a6cff;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        .factory-card {
+          flex-direction: column;
+        }
+        .factory-card img {
+          width: 100%;
+          height: 190px;
+        }
+      }
+    </style>
+  </head>
+  <body>
     <div class="container">
-      <p>...to be updated soon</p>
+      <a href="index.html" class="back-link">← Back to Home</a>
+
+      <div class="indus-page">
+        <h3 class="indus-title">Industries Located in Bono Region</h3>
+
+        <!-- 1. EKA FOODS -->
+        <div class="factory-card">
+          <img src="images/eka.jpg" alt="EKA Foods in Abesim, Sunyani" />
+          <div>
+            <h4>EKA Foods</h4>
+            <p>Sunyani</p>
+            <p>Abesim, Sunyani</p>
+            <p class="product">Vegetables to Spices</p>
+            <p>
+              Agro-processing factory that processes vegetables into spices for
+              the local market. Located at Abesim near Sunyani.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. WEDDI TOMATO -->
+        <div class="factory-card">
+          <img
+            src="images/weddi.jpg"
+            alt="Weddi Africa Tomato Processing in Domefete"
+          />
+          <div>
+            <h4>Weddi Africa Tomato Processing Ltd</h4>
+            <p>Berekum West</p>
+            <p>Domefete</p>
+            <p class="product">Tomato Paste</p>
+            <p>
+              Tomato processing factory in Domefete. Turns fresh tomatoes from
+              Berekum farms into tomato paste and canned tomatoes.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. NKRAN NKWANTA RICE -->
+        <div class="factory-card">
+          <img
+            src="images/nkrannkwanta.jpg"
+            alt="Nkran Nkwanta Rice Factory in Dormaa West"
+          />
+          <div>
+            <h4>Nkran Nkwanta Rice Factory (CUF)</h4>
+            <p>Dormaa West</p>
+            <p>Nkran Nkwanta</p>
+            <p class="product">Rice Processing</p>
+            <p>
+              1D1F Common User Facility. Parboiling, milling and packaging of
+              rice for Dormaa West farmers and surrounding communities.
+            </p>
+          </div>
+        </div>
+
+        <p style="font-size: 14px; color: #666; margin-top: 10px">
+          ...to be updated soon
+        </p>
+
+        <div class="footers" style="margin-top: 20px">
+          <p>
+            &copy;2025 NEWSBOX Ghana. All Rights Reserved
+            <a href="about.html">About Us</a> ||
+            <a href="privacy-policy.html">Privacy Policy</a>
+          </p>
+        </div>
+      </div>
     </div>
-</body>
+  </body>
 </html>
