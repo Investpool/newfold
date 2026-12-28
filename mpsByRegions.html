@@ -1,157 +1,642 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" type="text/css" href="css/index.css" /> 
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
-    />
-    <link
-      rel="icon"
-      type="image/jpg"
-      href="https://newsboxgh.com/images/croppedfav.jpg"
-    />
-    <script>
-      src = "https://kit.fontawesome.com/a076d05399.js";
-      crossorigin = "anonymous";
-    </script>
-    <!-- <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5219296279302217"
-      crossorigin="anonymous"
-    ></script> -->
-    <title>newsbox</title>
+    <title>Know Your MPs - Ghana</title>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
-
       * {
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
+        font-family: Inter, system-ui, sans-serif;
       }
       body {
-        background-color: lightgray;
+        background: #f7f7f5;
+        color: #111;
+        padding: 0 16px 60px;
       }
-      @media screen and (max-width: 375px) {
-      
-      }
-      .container {
-        background-image: url("images/southRidge_optimized_20.jpg");
-        height: 600px;
-        /* margin: 0px 30px 0px 50px; */
-        justify-content: center;
-        background-size: cover;
-      }
-      .strip1 {
+      .topbar {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 0 8px;
         display: flex;
-        padding-top: 10px;
-        justify-content: center;
+        justify-content: space-between;
+        align-items: center;
       }
-       .strip1 a {
-        font-size: small;
+      .logo {
+        font-weight: 900;
+        font-size: 22px;
       }
-      .gr,
-      .cr,
-      .wn,
-      .wr,
-      .as {
-        margin-right: 7px;
-        font-size: 10px;
-        background-color: red;
-        color: white;
-        padding: 5px;
-        border-radius: 8px;
-        border: 2px solid white;
-        -webkit-box-shadow: 0px 0px 16px -20px rgba(0, 0, 0, 0.3);
-        box-shadow: 10px 0px 16px -8px rgba(0, 0, 0, 0.3);
+      .logo span {
+        color: #0b6b3a;
       }
-      .strip2 {
+      .tag {
+        font-size: 12px;
+        background: #111;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+      .hero {
+        max-width: 1100px;
+        margin: 14px auto 0;
+      }
+      .hero h1 {
+        font-size: 38px;
+        line-height: 1.05;
+        letter-spacing: -1px;
+      }
+      .hero h1 span {
+        color: #0b6b3a;
+      }
+      .hero p {
+        color: #666;
+        margin-top: 8px;
+      }
+      .search-wrap {
+        max-width: 1100px;
+        margin: 20px auto;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 16px 18px;
+        border: 1.5px solid #e5e5e5;
+        border-radius: 14px;
+        font-size: 16px;
+        outline: none;
+        background: #fff;
+      }
+      .search-wrap input:focus {
+        border-color: #0b6b3a;
+      }
+      .pills {
+        max-width: 1100px;
+        margin: 0 auto;
         display: flex;
-        justify-content: center;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 8px;
       }
-      .be,
-      .ah,
-      .er,
-      .vt,
-      .ti,
-      .no {
-        margin-right: 7px;
-        font-size: 11px;
-        background-color: gold;
-        color: rgb(90, 86, 86);
-        padding: 5px;
-        border-radius: 8px;
-        border: 2px solid white;
-        -webkit-box-shadow: 0px 0px 16px -20px rgba(0, 0, 0, 0.3);
-        box-shadow: 10px 0px 16px -8px rgba(0, 0, 0, 0.3);
+      .pills::-webkit-scrollbar {
+        display: none;
       }
-      .strip3 {
+      .pill {
+        white-space: nowrap;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1.5px solid #e5e5e5;
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .pill.active {
+        background: #0b6b3a;
+        color: #fff;
+        border-color: #0b6b3a;
+      }
+      .grid {
+        max-width: 1100px;
+        margin: 18px auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .card {
+        background: #fff;
+        border: 1.5px solid #eaeaea;
+        border-radius: 16px;
+        padding: 18px;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .card:hover {
+        border-color: #0b6b3a;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      }
+      .card.selected {
+        border-color: #0b6b3a;
+        background: #f0f7f2;
+      }
+      .card .num {
+        font-size: 28px;
+        font-weight: 900;
+      }
+      .card h3 {
+        font-size: 16px;
+        margin: 6px 0 2px;
+      }
+      .card p {
+        font-size: 12.5px;
+        color: #666;
+      }
+      .card .foot {
+        margin-top: 12px;
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 700;
       }
-      .bn,
-      .ne,
-      .sv,
-      .uw,
-      .ue {
-        margin-right: 7px;
-        font-size: 10px;
-        background-color: green;
-        color: white;
-        padding: 5px;
-        border-radius: 8px;
-        border: 2px solid white;
-        -webkit-box-shadow: 0px 0px 16px -20px rgba(0, 0, 0, 0.3);
-        box-shadow: 10px 0px 16px -8px rgba(0, 0, 0, 0.3);
+      .card .foot span {
+        color: #0b6b3a;
       }
-      a {
+      .card .view-link {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #0b6b3a;
+        text-decoration: underline;
+      }
+
+      /* MP SECTION */
+      .mp-section {
+        max-width: 1100px;
+        margin: 28px auto;
+        display: none;
+      }
+      .mp-section.show {
+        display: block;
+      }
+      .mp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .mp-header h2 {
+        font-size: 22px;
+      }
+      .mp-header a {
+        font-size: 13px;
+        font-weight: 700;
+        color: #0b6b3a;
+      }
+      .mp-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .mp-card {
+        background: #fff;
+        border: 1.5px solid #eaeaea;
+        border-radius: 16px;
+        overflow: hidden;
         text-decoration: none;
+        color: #111;
+      }
+      .mp-card:hover {
+        border-color: #0b6b3a;
+      }
+      .mp-photo {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background: #e8f0e9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 900;
+        color: #0b6b3a;
+      }
+      .mp-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+      .mp-info {
+        padding: 12px 14px 14px;
+      }
+      .mp-info b {
+        font-size: 14px;
+        display: block;
+        line-height: 1.2;
+      }
+      .mp-info small {
+        color: #666;
+        font-size: 12px;
+        display: block;
+        margin-top: 4px;
+      }
+      .party {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .party.NDC {
+        background: #ffe9e9;
+        color: #b91c1c;
+      }
+      .party.NPP {
+        background: #e0ecff;
+        color: #1d4ed8;
+      }
+      .party.IND {
+        background: #eee;
+        color: #333;
+      }
+
+      .latest {
+        max-width: 1100px;
+        margin: 28px auto;
+      }
+      .latest h2 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      .news {
+        background: #fff;
+        border: 1.5px solid #eaeaea;
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: flex;
+        gap: 14px;
+        margin-bottom: 10px;
+        align-items: center;
+      }
+      .news img {
+        width: 72px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .news b {
+        font-size: 14px;
+        display: block;
+      }
+      .news small {
+        color: #888;
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        .grid,
+        .mp-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero h1 {
+          font-size: 30px;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <div class="byRegions">
-        <div class="strip1">
-          <a href="mpsGR.html"><p class="gr">ACCRA</p></a>
-          <a href="mpsCR.html"><p class="cr">CENTRAL</p></a>
-          <a href="mpsWNR.html"><p class="wn">W-NORTH</p></a>
-          <a href="mpsWR.html"><p class="wr">WESTERN</p></a>
-          <a href="mpsAS.html"><p class="as">ASHANTI</p></a>
-        </div>
-        <div class="strip2">
-          <a href="mpsBER.html"><p class="be">B-EAST</p></a>
-          <a href="mpsAH.html"><p class="ah">AHAFO</p></a>
-          <a href="mpsER.html"><p class="er">EASTERN</p></a>
-          <a href="mpsVR.html"><p class="vt">VOLTA</p></a>
-          <a href="mpsOR.html"><p class="ti">OTI</p></a>
-          <a href="mpsNR.html"><p class="no">NORTHERN</p></a>
-        </div>
-        <div class="strip3">
-          <a href="mpsBR.html"><p class="bn">BONO</p></a>
-          <a href="mpsNER.html"><p class="ne">NORTH-EAST</p></a>
-          <a href="mpsSR.html"><p class="sv">SAVANA</p></a>
-          <a href="mpsUWR.html"><p class="uw">UPPER-WEST</p></a>
-          <a href="mpsUER.html"><p class="ue">UPPER-EAST</p></a>
-        </div>
-      </div>
+    <div class="topbar">
+      <div class="logo">GHANA<span>NEWS</span></div>
+      <div class="tag">DEVELOPMENT • REGIONS • DISTRICTS</div>
     </div>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
-      crossorigin="anonymous"
-    ></script>
+    <div class="hero">
+      <h1>Know Your <span>MPs</span></h1>
+      <p>Tap a region to see its MPs, photos, and latest stories.</p>
+    </div>
+    <div class="search-wrap">
+      <input
+        id="search"
+        type="text"
+        placeholder="🔍 Search MP, Constituency, or Region..."
+      />
+    </div>
+    <div class="pills" id="pills">
+      <button class="pill active" data-filter="all">All Regions</button>
+      <button class="pill" data-filter="Ashanti">Ashanti</button>
+      <button class="pill" data-filter="Greater Accra">Greater Accra</button>
+      <button class="pill" data-filter="Central">Central</button>
+      <button class="pill" data-filter="Eastern">Eastern</button>
+      <button class="pill" data-filter="Western">Western</button>
+      <button class="pill" data-filter="Volta">Volta</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <!-- MP PHOTOS SECTION -->
+    <div class="mp-section" id="mpSection">
+      <div class="mp-header">
+        <h2 id="mpTitle">MPs in Ashanti →</h2>
+        <a id="regionLink" href="#">View full region page →</a>
+      </div>
+      <div class="mp-grid" id="mpGrid"></div>
+    </div>
+
+    <div class="latest">
+      <h2 id="latestTitle">Latest from All Regions →</h2>
+      <div id="newsList"></div>
+    </div>
+
+    <script>
+      const regions = [
+        {
+          name: "Ashanti",
+          mps: 47,
+          capital: "Kumasi",
+          slug: "ashanti",
+          news: "Teachers fled...",
+        },
+        {
+          name: "Greater Accra",
+          mps: 34,
+          capital: "Accra",
+          slug: "greater-accra",
+          news: "Market traders demand...",
+        },
+        {
+          name: "Eastern",
+          mps: 33,
+          capital: "Koforidua",
+          slug: "eastern",
+          news: "Road project...",
+        },
+        {
+          name: "Central",
+          mps: 23,
+          capital: "Cape Coast",
+          slug: "central",
+          news: "Second cycle schools...",
+        },
+        {
+          name: "Western",
+          mps: 17,
+          capital: "Sekondi-Takoradi",
+          slug: "western",
+          news: "Half Assini Police have busted...",
+        },
+        {
+          name: "Northern",
+          mps: 18,
+          capital: "Tamale",
+          slug: "northern",
+          news: "Saviour Church youth laid to rest...",
+        },
+        {
+          name: "Volta",
+          mps: 18,
+          capital: "Ho",
+          slug: "volta",
+          news: "Danger in the face of Yiwabra...",
+        },
+        {
+          name: "Upper East",
+          mps: 15,
+          capital: "Bolgatanga",
+          slug: "upper-east",
+          news: "About two people confirmed dead...",
+        },
+        {
+          name: "Bono",
+          mps: 12,
+          capital: "Sunyani",
+          slug: "bono",
+          news: "Youth employment...",
+        },
+        {
+          name: "Bono East",
+          mps: 11,
+          capital: "Techiman",
+          slug: "bono-east",
+          news: "Market fire...",
+        },
+        {
+          name: "Upper West",
+          mps: 11,
+          capital: "Wa",
+          slug: "upper-west",
+          news: "Health centre...",
+        },
+        {
+          name: "Western North",
+          mps: 9,
+          capital: "Sefwi Wiawso",
+          slug: "western-north",
+          news: "Cocoa farmers...",
+        },
+        {
+          name: "Oti",
+          mps: 9,
+          capital: "Dambai",
+          slug: "oti",
+          news: "Ferry service...",
+        },
+        {
+          name: "Savannah",
+          mps: 7,
+          capital: "Damongo",
+          slug: "savannah",
+          news: "School feeding...",
+        },
+        {
+          name: "Ahafo",
+          mps: 6,
+          capital: "Goaso",
+          slug: "ahafo",
+          news: "Mining...",
+        },
+        {
+          name: "North East",
+          mps: 6,
+          capital: "Nalerigu",
+          slug: "north-east",
+          news: "Water project...",
+        },
+      ];
+
+      // 🔥 PUT YOUR REAL MP PHOTOS HERE
+      // photo: use full URL from parliament.gh OR your own /images/mps/john-doe.jpg
+      // If photo is empty, it auto shows initials.
+      const mpsByRegion = {
+        Ashanti: [
+          {
+            name: "Dr. Matthew Opoku Prempeh",
+            constituency: "Manhyia South",
+            party: "NPP",
+            photo: "",
+          },
+          {
+            name: "Alexander Afenyo-Markin",
+            constituency: "Effutu",
+            party: "NPP",
+            photo: "images/mpEffutu.jpg",
+          },
+          {
+            name: "Kwame Anyimadu-Antwi",
+            constituency: "Asante-Akim Central",
+            party: "NPP",
+            photo: "",
+          },
+          {
+            name: "Mavis Nkansah Boadu",
+            constituency: "Afigya Sekyere East",
+            party: "NPP",
+            photo: "",
+          },
+        ],
+        "Greater Accra": [
+          {
+            name: "Sylvester Tetteh",
+            constituency: "Bortianor-Ngleshie Amanfro",
+            party: "NPP",
+            photo: "",
+          },
+          {
+            name: "Lydia Seyram Alhassan",
+            constituency: "Ayawaso West Wuogon",
+            party: "NPP",
+            photo: "",
+          },
+          {
+            name: "John Dumelo",
+            constituency: "Ayawaso West Wuogon",
+            party: "NDC",
+            photo: "",
+          },
+          {
+            name: "Okudzeto Ablakwa",
+            constituency: "North Tongu",
+            party: "NDC",
+            photo: "",
+          },
+        ],
+        Western: [
+          {
+            name: "Paul Essien",
+            constituency: "Jomoro",
+            party: "NDC",
+            photo: "",
+          },
+          {
+            name: "Kwabena Okyere Darko-Mensah",
+            constituency: "Takoradi",
+            party: "NPP",
+            photo: "",
+          },
+        ],
+        Central: [
+          {
+            name: "Alexander Afenyo-Markin",
+            constituency: "Effutu",
+            party: "NPP",
+            photo: "images/mpEffutu.jpg",
+          },
+        ],
+      };
+
+      let selected = "all";
+      const grid = document.getElementById("grid");
+
+      function initials(name) {
+        return name
+          .split(" ")
+          .map((w) => w[0])
+          .slice(0, 2)
+          .join("");
+      }
+
+      function render() {
+        const q = document.getElementById("search").value.toLowerCase();
+        // If searching MP name, also search MPs
+        const filtered = regions.filter(
+          (r) =>
+            (selected === "all" || selected === r.name) &&
+            (r.name.toLowerCase().includes(q) ||
+              r.capital.toLowerCase().includes(q) ||
+              q === ""),
+        );
+        grid.innerHTML = filtered
+          .map(
+            (r) => `
+    <div class="card ${selected === r.name ? "selected" : ""}" onclick="selectRegion('${r.name}')">
+      <div class="num">${r.mps}</div>
+      <h3>${r.name}</h3>
+      <p>${r.mps} MPs • Capital: ${r.capital}</p>
+      <div class="foot"><span>Latest: ${r.news}</span><span>→</span></div>
+      <div class="view-link">View MPs in ${r.name} →</div>
+    </div>
+  `,
+          )
+          .join("");
+        renderMPs();
+        renderNews();
+      }
+
+      function renderMPs() {
+        const section = document.getElementById("mpSection");
+        if (selected === "all") {
+          section.classList.remove("show");
+          return;
+        }
+        section.classList.add("show");
+        const region = regions.find((r) => r.name === selected);
+        document.getElementById("mpTitle").textContent =
+          `MPs in ${selected} (${region.mps}) →`;
+        document.getElementById("regionLink").href = `mps-${region.slug}.html`;
+        document.getElementById("regionLink").textContent =
+          `View full ${selected} page →`;
+
+        const list = mpsByRegion[selected] || [];
+        document.getElementById("mpGrid").innerHTML = list.length
+          ? list
+              .map(
+                (mp) => `
+    <a class="mp-card" href="mp-profile.html?name=${encodeURIComponent(mp.name)}&constituency=${encodeURIComponent(mp.constituency)}">
+      ${mp.photo ? `<img src="${mp.photo}" onerror="this.outerHTML='<div class=mp-photo>${initials(mp.name)}</div>'">` : `<div class="mp-photo">${initials(mp.name)}</div>`}
+      <div class="mp-info">
+        <b>${mp.name}</b>
+        <small>${mp.constituency} • ${selected}</small>
+        <span class="party ${mp.party}">${mp.party}</span>
+      </div>
+    </a>
+  `,
+              )
+              .join("")
+          : `<p style="grid-column:1/-1;color:#666">MP photos for ${selected} not added yet. Add them in <b>mpsByRegion</b> in the code.</p>`;
+      }
+
+      function renderNews() {
+        const newsToShow =
+          selected === "all"
+            ? regions.slice(0, 5)
+            : regions.filter((r) => r.name === selected);
+        document.getElementById("latestTitle").textContent =
+          selected === "all"
+            ? "Latest from All Regions →"
+            : `Latest from ${selected} →`;
+        document.getElementById("newsList").innerHTML = newsToShow
+          .map(
+            (r) => `
+    <div class="news"><img src="https://picsum.photos/seed/${r.name}/200/150"><div><b>${r.news}</b><small>${r.name} • ${r.capital}</small></div></div>
+  `,
+          )
+          .join("");
+      }
+
+      function selectRegion(name) {
+        selected = name;
+        document
+          .querySelectorAll(".pill")
+          .forEach((p) =>
+            p.classList.toggle("active", p.dataset.filter === name),
+          );
+        render();
+        document
+          .getElementById("mpSection")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+      document.getElementById("search").addEventListener("input", render);
+      document.querySelectorAll(".pill").forEach((p) =>
+        p.addEventListener("click", () => {
+          selected = p.dataset.filter;
+          document
+            .querySelectorAll(".pill")
+            .forEach((x) => x.classList.remove("active"));
+          p.classList.add("active");
+          render();
+        }),
+      );
+      render();
+    </script>
   </body>
 </html>

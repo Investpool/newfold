@@ -126,6 +126,19 @@
         background-color: white;
         padding: 5px;
       }
+      body{font-family:Arial;margin:0;background:#f4f6f8}
+header{background:#007a3d;color:white;padding:18px;text-align:center}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.form-box{background:white;padding:18px;border-radius:12px;margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#007a3d;color:white;border:0;padding:14px;width:100%;border-radius:8px;font-size:16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:white;border-radius:12px;overflow:hidden}
+.card img{width:100%;height:180px;object-fit:cover;background:#ddd}
+.card div{padding:14px}
+.community{color:#007a3d;font-weight:bold}
+.media{background:#eef6ff;padding:8px;border-radius:6px;font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card img{height:120px}} 
     </style>
   </head>
   <body>
@@ -168,40 +181,114 @@
       <a href="">Abongabisi</a>
       <a href="">Agurebisi</a>
     </section>
-    <!-- <div class="info-down">
-      <div class="image-row">
-        <div class="parent">
-          <img src="images/" height="100" width="150" alt="" />
-          <div class="bottom-right"></div>
-        </div>
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
-        <img src="images/" height="100" width="150" alt="" />
+    <header><h1>BOLGATANGA MUNICIPAL</h1><p>Community News & Media</p></header>
+
+<div class="wrap">
+  <div class="form-box">
+    <h2>Submit News</h2>
+    <form id="newsForm">
+      <label>Upload Photo</label>
+      <input type="file" id="photo" accept="image/*" required>
+
+      <label>Full Name</label>
+      <input type="text" id="fullName" placeholder="e.g. Hubert Bonney" required>
+
+      <label>Community</label>
+      <select id="community" required>
+        <option value="">Select Community</option>
+        <option>Amule</option><option>Atiglime</option><option>Afiadenyigba</option>
+        <option>Dakpa</option><option>Dzalele</option><option>Avevi</option>
+        <option>Bame</option><option>Dzrekope</option><option>Etekope</option>
+        <option>Fiave</option><option>Kpeduhoe</option><option>Kpegbadza</option>
+        <option>Posumonu</option><option>Xevi</option><option>Havi</option>
+        <option>Dzayime</option><option>Agordza</option><option>Seva</option>
+        <option>Kpedome</option><option>Gborglakope</option><option>Adzigo</option>
+        <option>Kpota</option><option>Legetsi</option><option>Dzadzepe</option>
+        <option>Matsrikasa</option><option>Avevoe</option><option>Wuata</option>
+        <option>Atsigborvi</option><option>Hadave</option><option>Nudowukorpe</option>
+        <option>Agormor</option><option>Nyitawuta</option><option>Zemu</option>
+        <option>Other</option>
+      </select>
+
+      <label>Comment / News</label>
+      <textarea id="comment" rows="4" placeholder="Write the news here..." required></textarea>
+
+      <label>Media Column</label>
+      <input type="text" id="media" placeholder="e.g. Video link, Facebook link, or Reporter name">
+
+      <button type="submit">Post to Bolgatanga Municipal Page</button>
+    </form>
+  </div>
+
+ <h2>Latest from Bolgatanga Municipal</h2>
+<input type="text" id="search" placeholder="🔍 Search name, community, comment..." oninput="render()">
+<select id="filterCommunity" onchange="render()">
+  <option value="">All Communities</option>
+  <option>Amule</option><option>Dakpa</option><option>Dzalele</option>
+  <option>Avevi</option><option>Fiave</option><option>Xevi</option>
+  <option>Havi</option><option>Seva</option><option>Kpota</option>
+  <option>Other</option>
+</select>
+
+<script>
+let posts = JSON.parse(localStorage.getItem('voltaPosts') || '[]');
+
+function render(){
+  const q = document.getElementById('search')?.value.toLowerCase() || '';
+  const f = document.getElementById('filterCommunity')?.value || '';
+
+  const filtered = posts.filter(p =>
+    (f === '' || p.community === f) &&
+    (p.fullName + p.community + p.comment).toLowerCase().includes(q)
+  );
+
+  document.getElementById('display').innerHTML = filtered.map(p => {
+    const i = posts.indexOf(p);
+    return `
+    <div class="card">
+      <img src="${p.photo}">
+      <div>
+        <h3>${p.fullName}</h3>
+        <p class="community">📍 ${p.community}</p>
+        <p>${p.comment}</p>
+        ${p.media ? `<p class="media">🎥 ${p.media}</p>` : ''}
+        <small>${p.date}</small><br><br>
+        <button onclick="deletePost(${i})" style="background:#c0392b;padding:8px">Delete</button>
       </div>
-    </div> -->
-    <!-- <div class="package">
-      <div class="news">
-        <h5><i>LATEST NEWS</i></h5>
-        <div class="newsPage">
-          <h6 class="titlop"></h6>
-          <p class="date"></p>
-          <img src="images/" height="120" width="150" alt="" />
-          <p></p>
-        </div>
-      </div>
-      </div> -->
+    </div>`;
+  }).join('') || '<p>No news found.</p>';
+}
+
+function deletePost(i){
+  if(confirm('Delete this post?')){
+    posts.splice(i,1);
+    localStorage.setItem('voltaPosts', JSON.stringify(posts));
+    render();
+  }
+}
+render();
+
+document.getElementById('newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const file = document.getElementById('photo').files[0];
+  const reader = new FileReader();
+  reader.onload = () => {
+    posts.unshift({
+      photo: reader.result,
+      fullName: fullName.value,
+      community: community.value,
+      comment: comment.value,
+      media: media.value,
+      date: new Date().toLocaleString()
+    });
+    localStorage.setItem('voltaPosts', JSON.stringify(posts));
+    render();
+    e.target.reset();
+    alert('Posted successfully!');
+  };
+  reader.readAsDataURL(file);
+});
+</script>
       </div>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <title>Bono East</title>
@@ -19,86 +19,166 @@
       crossorigin="anonymous"
     />
     <style>
-    /* NEWSBOX - SHARED STYLE FOR ALL REGION PAGES */
-/* Use for: accra.html, western.html, central.html, eastern.html, etc. */
-@import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+      /* NEWSBOX - SHARED STYLE FOR ALL REGION PAGES */
+      /* Use for: accra.html, western.html, central.html, eastern.html, etc. */
+      @import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: lightgray; padding: 10px; }
-img { max-width: 100%; height: auto; display: block; }
-.container { background: white; max-width: 1200px; width: 100%; margin: 0 auto; padding: 10px; }
-hr { height: 1px; background: rgb(8,62,180); border: none; }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: lightgray;
+        padding: 10px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      .container {
+        background: white;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 10px;
+      }
+      hr {
+        height: 1px;
+        background: rgb(8, 62, 180);
+        border: none;
+      }
 
-/* HERO - image comes from HTML, not CSS */
-.regionWrapper {
-  background-image: url(images/bonoeast.webp);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 16px;
-  min-height: 350px;
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.regionTitle { color: rgb(245,182,10); font-weight: 700; text-shadow: 2px 2px 4px #000; }
-.districtTitle { color: rgb(233,162,8); font-weight: 700; text-shadow: 1px 1px 3px #000; margin-bottom: 10px; }
-.region h3 { color: white; text-shadow: 2px 2px 4px #000; font-weight: 800; }
-.regionsWrapper h4 { color: white; text-shadow: 1px 1px 3px #000; margin-bottom: 10px; }
+      /* HERO - image comes from HTML, not CSS */
+      .regionWrapper {
+        background-image: url(images/bonoeast.webp);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 16px;
+        min-height: 350px;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .regionTitle {
+        color: rgb(245, 182, 10);
+        font-weight: 700;
+        text-shadow: 2px 2px 4px #000;
+      }
+      .districtTitle {
+        color: rgb(233, 162, 8);
+        font-weight: 700;
+        text-shadow: 1px 1px 3px #000;
+        margin-bottom: 10px;
+      }
+      .region h3 {
+        color: white;
+        text-shadow: 2px 2px 4px #000;
+        font-weight: 800;
+      }
+      .regionsWrapper h4 {
+        color: white;
+        text-shadow: 1px 1px 3px #000;
+        margin-bottom: 10px;
+      }
 
-/* DISTRICT BUTTONS - THE SCALING FIX */
-.regionsWrapper,
-.regionWrapper > div:last-child {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-a.districts, .regionWrapper a {
-  color: rgb(241,241,247);
-  background: rgb(2,5,26);
-  border: 2px solid yellow;
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  display: inline-block;
-}
-a.districts:hover, .regionWrapper a:hover { background: #222; color: #ffe600; }
+      /* DISTRICT BUTTONS - THE SCALING FIX */
+      .regionsWrapper,
+      .regionWrapper > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      a.districts,
+      .regionWrapper a {
+        color: rgb(241, 241, 247);
+        background: rgb(2, 5, 26);
+        border: 2px solid yellow;
+        border-radius: 5px;
+        padding: 6px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        display: inline-block;
+      }
+      a.districts:hover,
+      .regionWrapper a:hover {
+        background: #222;
+        color: #ffe600;
+      }
 
-.notify { padding: 16px; }
-.notify p {
-  line-height: 1.5;
-  background: rgb(179,12,12);
-  color: aliceblue;
-  font-size: 14px;
-  padding: 12px;
-  border-radius: 5px;
-}
+      .notify {
+        padding: 16px;
+      }
+      .notify p {
+        line-height: 1.5;
+        background: rgb(179, 12, 12);
+        color: aliceblue;
+        font-size: 14px;
+        padding: 12px;
+        border-radius: 5px;
+      }
 
-.firstWrite { display: flex; flex-wrap: wrap; gap: 12px; }
-.adsCircle { flex: 0 0 auto; max-width: 100%; }
-.writeup { flex: 1 1 300px; min-width: 0; padding: 0; }
-.writeup p { background: rgb(242,245,248); font-size: medium; border-radius: 3px; padding: 12px; line-height: 1.6; }
+      .firstWrite {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .adsCircle {
+        flex: 0 0 auto;
+        max-width: 100%;
+      }
+      .writeup {
+        flex: 1 1 300px;
+        min-width: 0;
+        padding: 0;
+      }
+      .writeup p {
+        background: rgb(242, 245, 248);
+        font-size: medium;
+        border-radius: 3px;
+        padding: 12px;
+        line-height: 1.6;
+      }
 
-.food { margin-top: 16px; }
-.food h3 { margin-bottom: 10px; font-size: 18px; }
-.food img {
-  width: 100%; max-width: 420px; height: auto;
-  filter: brightness(1.1);
-  border-radius: 6px;
-  box-shadow: 0 8px 16px rgba(0,0,0,.25);
-}
+      .food {
+        margin-top: 16px;
+      }
+      .food h3 {
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+      .food img {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        filter: brightness(1.1);
+        border-radius: 6px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      }
 
-@media (max-width: 768px) {
-  body { padding: 5px; }
-  .container { padding: 8px; }
-  .regionWrapper { min-height: 0; padding: 12px; }
-  a.districts, .regionWrapper a { font-size: 12px; padding: 5px 8px; }
-}
-</style>
+      @media (max-width: 768px) {
+        body {
+          padding: 5px;
+        }
+        .container {
+          padding: 8px;
+        }
+        .regionWrapper {
+          min-height: 0;
+          padding: 12px;
+        }
+        a.districts,
+        .regionWrapper a {
+          font-size: 12px;
+          padding: 5px 8px;
+        }
+      }
+    </style>
   </head>
   <body>
     <div class="container">
@@ -152,67 +232,8 @@ a.districts:hover, .regionWrapper a:hover { background: #222; color: #ffe600; }
           </div>
         </div>
       </div>
-      <div class="notify">
-        <p>
-          What are the latest events in town? Get into your districts and
-          communities, make a change and let's hear you.
-        </p>
-      </div>
-
-      <div class="adsCircle">
-        <script type="text/javascript">
-          if (typeof atAsyncOptions !== "object") var atAsyncOptions = [];
-          atAsyncOptions.push({
-            key: "7c27def5abdf78f6ccb2c6c0a1affd1a",
-            format: "js",
-            async: true,
-            container: "atContainer-7c27def5abdf78f6ccb2c6c0a1affd1a",
-            params: {},
-          });
-          var script = document.createElement("script");
-          script.type = "text/javascript";
-          script.async = true;
-          script.src =
-            "http" +
-            (location.protocol === "https:" ? "s" : "") +
-            "://obtainanticipate.com/7c27def5abdf78f6ccb2c6c0a1affd1a/invoke.js";
-          document.getElementsByTagName("head")[0].appendChild(script);
-        </script>
-
-        <div id="atContainer-7c27def5abdf78f6ccb2c6c0a1affd1a"></div>
-      </div>
-      <div class="writeup">
-        <p>
-          The Volta River makes a lot of the environment in which the Bono East
-          is situated. Much more can be done with the fishing industry in this
-          area. Rigorous attention is paid to revealing the true state of the
-          region for sustainable development.
-        </p>
-      </div>
-      <div>
-        <a
-          href="instituteBonoEast.html"
-          style="
-            background-color: green;
-            color: white;
-            border: none;
-            box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-            -webkit-box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-            -moz-box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-            font-weight: 500;
-            padding: 5px;
-            border-radius: 5px;
-          "
-        >
-          Second Cycle Institutions
-        </a>
-      </div>
-      <div class="food">
-        <h3>Favourite food associated with this region</h3>
-        <img src="images/bxbonoeastfd.jpg" height="300" width="300" />
-      </div>
     </div>
-    
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
