@@ -328,7 +328,7 @@
               .join("")
           : '<p style="padding:16px;">No news yet. Click a district to post.</p>';
       }
-      fetch("http://localhost:5000/api/news")
+      fetch("https://ghmarkets.onrender.com/api/news")
         .then((r) => r.json())
         .then((data) => {
           posts = data;
@@ -339,7 +339,7 @@
         if (!confirm("Delete this news?")) return;
         let token = localStorage.getItem("token");
         const send = () =>
-          fetch("http://localhost:5000/api/news/" + posts[i]._id, {
+          fetch("https://ghmarkets.onrender.com/api/news/" + posts[i]._id, {
             method: "DELETE",
             headers: { Authorization: "Bearer " + token },
           })
@@ -352,7 +352,7 @@
         else {
           const phone = prompt("Marketplace phone number:");
           const password = prompt("Marketplace password:");
-          fetch("http://localhost:5000/api/auth/login", {
+          fetch("https://ghmarkets.onrender.com/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ phone, password }),
@@ -450,3 +450,4 @@
     </div>
   </body>
 </html>
+

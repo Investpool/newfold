@@ -325,7 +325,7 @@
 
             let token = localStorage.getItem("token");
 const send = () =>
-  fetch("http://localhost:5000/api/news", {
+  fetch("https://ghmarkets.onrender.com/api/news", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -345,7 +345,7 @@ if (token) send();
 else {
   const phone = prompt("Marketplace phone number:");
   const password = prompt("Marketplace password:");
-  fetch("http://localhost:5000/api/auth/login", {
+  fetch("https://ghmarkets.onrender.com/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ phone, password }),
@@ -372,3 +372,4 @@ else {
     ></script>
   </body>
 </html>
+
