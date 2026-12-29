@@ -178,6 +178,27 @@
           padding: 5px 8px;
         }
       }
+      @media (max-width: 600px) {
+        .regionWrapper {
+          max-width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+        .regionWrapper > div {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .regionWrapper a,
+        a.districts {
+          flex: 1 1 42%;
+          text-align: center;
+          white-space: normal;
+          box-sizing: border-box;
+          font-size: 12px;
+          padding: 8px 4px;
+        }
+      }
     </style>
   </head>
   <body>

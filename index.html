@@ -325,70 +325,79 @@
         }
       }
       /* === REGIONAL DISTRIBUTION - NEW DESIGN === */
-.indus-section {
-  background: #0f1e3d;
-  border-radius: 12px;
-  padding: 24px 18px;
-  margin: 20px 0;
-  color: white;
-}
-.indus-header h2 {
-  font-size: 22px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 6px;
-  color: #ffd700;
-}
-.indus-header p {
-  font-size: 14px;
-  color: #d6dce8;
-  margin-bottom: 18px;
-}
-.indus-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.indus-btn {
-  background: white;
-  color: #0f1e3d !important;
-  text-decoration: none !important;
-  border-radius: 10px;
-  padding: 14px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  border: none;
-  transition: all 0.2s;
-  text-align: left;
-}
-.indus-btn span {
-  font-weight: 800;
-  font-size: 15px;
-  text-transform: uppercase;
-}
-.indus-btn small {
-  font-size: 12px;
-  color: #666;
-  font-weight: 500;
-}
-.indus-btn:hover {
-  background: #ffd700;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0,0,0,.3);
-}
-.indus-btn:hover small { color: #333; }
+      .indus-section {
+        background: #0f1e3d;
+        border-radius: 12px;
+        padding: 24px 18px;
+        margin: 20px 0;
+        color: white;
+      }
+      .indus-header h2 {
+        font-size: 22px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+        color: #ffd700;
+      }
+      .indus-header p {
+        font-size: 14px;
+        color: #d6dce8;
+        margin-bottom: 18px;
+      }
+      .indus-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .indus-btn {
+        background: white;
+        color: #0f1e3d !important;
+        text-decoration: none !important;
+        border-radius: 10px;
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border: none;
+        transition: all 0.2s;
+        text-align: left;
+      }
+      .indus-btn span {
+        font-weight: 800;
+        font-size: 15px;
+        text-transform: uppercase;
+      }
+      .indus-btn small {
+        font-size: 12px;
+        color: #666;
+        font-weight: 500;
+      }
+      .indus-btn:hover {
+        background: #ffd700;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      }
+      .indus-btn:hover small {
+        color: #333;
+      }
 
-@media (max-width: 768px) {
-  .indus-grid { grid-template-columns: repeat(2, 1fr); }
-  .indus-section { padding: 18px 12px; }
-  .indus-header h2 { font-size: 18px; }
-}
-@media (max-width: 360px) {
-  .indus-grid { grid-template-columns: 1fr; }
-}
-
+      @media (max-width: 768px) {
+        .indus-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .indus-section {
+          padding: 18px 12px;
+        }
+        .indus-header h2 {
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 360px) {
+        .indus-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -495,9 +504,7 @@
               >SECOND CYCLE SCHOOLS</a
             >
           </div>
-          <div class="wrapps">
-            
-          </div>
+          <div class="wrapps"></div>
 
           <div class="belt">
             <header>
@@ -527,25 +534,6 @@
             <h5>HEADLINE NEWS</h5>
             <marquee></marquee>
           </div>
-
-          <!-- <div class="reasons">
-            <p>
-              <b>NEWSBOX</b> throws a spotlight on every single community in
-              Ghana with their contribution to national economy through
-              production of real value goods, by individuals and cooperate
-              bodies. This is showcased in:
-            </p>
-            <li>What people say and do around town</li>
-            <li>pictorial activities of the people</li>
-            <li>business opportunities available</li>
-            <li>any other general outlook.</li>
-            <p>
-              Informations, advertisements, pictures and voice clips from any
-              person or community can be sent to:
-              <i class="fa fa-envelope" style="font-size: 12px; color: red"></i>
-              info@newsboxgh.com
-            </p>
-          </div> -->
         </div>
       </div>
       <div class="sidebar">
@@ -698,33 +686,64 @@
         </div>
       </div>
       <div class="info">
-        
         <!-- REGIONAL DISTRIBUTION OF INDUSTRIES - NEW DESIGN -->
-<section class="indus-section">
-  <div class="indus-header">
-    <h2>Regional Distribution of Industries</h2>
-    <p>Tap your region to see the real factories, what they make, and where they are.</p>
-  </div>
+        <section class="indus-section">
+          <div class="indus-header">
+            <h2>Regional Distribution of Industries</h2>
+            <p>
+              Tap your region to see the real factories, what they make, and
+              where they are.
+            </p>
+          </div>
 
-  <div class="indus-grid">
-    <a href="indusCentral.html" class="indus-btn"><span>Central</span><small>12 factories</small></a>
-    <a href="indusEastern.html" class="indus-btn"><span>Eastern</span><small>5 factories</small></a>
-    <a href="indusWestern.html" class="indus-btn"><span>Western</span><small>4 factories</small></a>
-    <a href="indusWesternNorth.html" class="indus-btn"><span>Western-North</span><small>Rice • Cocoa</small></a>
-    <a href="indusBono.html" class="indus-btn"><span>Bono</span><small>3 factories</small></a>
-    <a href="indusBonoEast.html" class="indus-btn"><span>Bono-East</span><small>Starch</small></a>
-    <a href="indusAhafo.html" class="indus-btn"><span>Ahafo</span><small>Cocoa • Cashew</small></a>
-    <a href="indusAshanti.html" class="indus-btn"><span>Ashanti</span><small>6 factories</small></a>
-    <a href="indusNorthern.html" class="indus-btn"><span>Northern</span><small>Rice • Shea</small></a>
-    <a href="indusNorthEast.html" class="indus-btn"><span>North-East</span><small>Juice</small></a>
-    <a href="indusVolta.html" class="indus-btn"><span>Volta</span><small>4 factories</small></a>
-    <a href="indusUpperWest.html" class="indus-btn"><span>Upper-West</span><small>Leather • Shea</small></a>
-    <a href="indusUpperEast.html" class="indus-btn"><span>Upper-East</span><small>Tomato</small></a>
-    <a href="indusOti.html" class="indus-btn"><span>Oti</span><small>Yam • Cassava</small></a>
-    <a href="indusSavannah.html" class="indus-btn"><span>Savannah</span><small>Rice • Shea</small></a>
-  </div>
-</section>
-
+          <div class="indus-grid">
+            <a href="indusCentral.html" class="indus-btn"
+              ><span>Central</span><small>12 factories</small></a
+            >
+            <a href="indusEastern.html" class="indus-btn"
+              ><span>Eastern</span><small>5 factories</small></a
+            >
+            <a href="indusWestern.html" class="indus-btn"
+              ><span>Western</span><small>4 factories</small></a
+            >
+            <a href="indusWesternNorth.html" class="indus-btn"
+              ><span>Western-North</span><small>Rice • Cocoa</small></a
+            >
+            <a href="indusBono.html" class="indus-btn"
+              ><span>Bono</span><small>3 factories</small></a
+            >
+            <a href="indusBonoEast.html" class="indus-btn"
+              ><span>Bono-East</span><small>Starch</small></a
+            >
+            <a href="indusAhafo.html" class="indus-btn"
+              ><span>Ahafo</span><small>Cocoa • Cashew</small></a
+            >
+            <a href="indusAshanti.html" class="indus-btn"
+              ><span>Ashanti</span><small>6 factories</small></a
+            >
+            <a href="indusNorthern.html" class="indus-btn"
+              ><span>Northern</span><small>Rice • Shea</small></a
+            >
+            <a href="indusNorthEast.html" class="indus-btn"
+              ><span>North-East</span><small>Juice</small></a
+            >
+            <a href="indusVolta.html" class="indus-btn"
+              ><span>Volta</span><small>4 factories</small></a
+            >
+            <a href="indusUpperWest.html" class="indus-btn"
+              ><span>Upper-West</span><small>Leather • Shea</small></a
+            >
+            <a href="indusUpperEast.html" class="indus-btn"
+              ><span>Upper-East</span><small>Tomato</small></a
+            >
+            <a href="indusOti.html" class="indus-btn"
+              ><span>Oti</span><small>Yam • Cassava</small></a
+            >
+            <a href="indusSavannah.html" class="indus-btn"
+              ><span>Savannah</span><small>Rice • Shea</small></a
+            >
+          </div>
+        </section>
       </div>
       <div class="footers">
         <p class="text-centered">

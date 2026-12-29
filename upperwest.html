@@ -103,59 +103,8 @@
       .regionWrapper a:hover {
         background: #222;
         color: #ffe600;
-      }
-
-      .notify {
-        padding: 16px;
-      }
-      .notify p {
-        line-height: 1.5;
-        background: rgb(179, 12, 12);
-        color: aliceblue;
-        font-size: 14px;
-        padding: 12px;
-        border-radius: 5px;
-      }
-
-      .firstWrite {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-      .adsCircle {
-        flex: 0 0 auto;
-        max-width: 100%;
-      }
-      .writeup {
-        flex: 1 1 300px;
-        min-width: 0;
-        padding: 0;
-      }
-      .writeup p {
-        background: rgb(242, 245, 248);
-        font-size: medium;
-        border-radius: 3px;
-        padding: 12px;
-        line-height: 1.6;
-      }
-
-      .food {
-        margin-top: 16px;
-      }
-      .food h3 {
-        margin-bottom: 10px;
-        font-size: 18px;
-      }
-      .food img {
-        width: 100%;
-        max-width: 420px;
-        height: auto;
-        filter: brightness(1.1);
-        border-radius: 6px;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
-      }
-
-      @media (max-width: 768px) {
+      } 
+       @media (max-width: 768px) {
         body {
           padding: 5px;
         }
@@ -170,6 +119,27 @@
         .regionWrapper a {
           font-size: 12px;
           padding: 5px 8px;
+        }
+      } 
+      @media (max-width: 600px) {
+        .regionWrapper {
+          max-width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+        .regionWrapper > div {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .regionWrapper a,
+        a.districts {
+          flex: 1 1 42%;
+          text-align: center;
+          white-space: normal;
+          box-sizing: border-box;
+          font-size: 12px;
+          padding: 8px 4px;
         }
       }
     </style>

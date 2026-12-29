@@ -179,26 +179,26 @@
         }
       }
       @media (max-width: 600px) {
-  .regionWrapper {
-    max-width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
-  }
-  .regionWrapper > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .regionWrapper a,
-  a.districts {
-    flex: 1 1 42%;
-    text-align: center;
-    white-space: normal;
-    box-sizing: border-box;
-    font-size: 12px;
-    padding: 8px 4px;
-  }
-}
+        .regionWrapper {
+          max-width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+        .regionWrapper > div {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .regionWrapper a,
+        a.districts {
+          flex: 1 1 42%;
+          text-align: center;
+          white-space: normal;
+          box-sizing: border-box;
+          font-size: 12px;
+          padding: 8px 4px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -277,46 +277,176 @@
         </div>
       </div>
     </div>
-    <div id="feed" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px;max-width:1225px;margin:0 auto;box-sizing:border-box;align-items:start;"></div>
-<script>
-const feed = document.getElementById('feed');
-const posts = JSON.parse(localStorage.getItem('voltaPosts') || '[]');
+    <div
+      id="feed"
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+        padding: 16px;
+        max-width: 1225px;
+        margin: 0 auto;
+        box-sizing: border-box;
+        align-items: start;
+      "
+    ></div>
+    <script>
+      const feed = document.getElementById("feed");
+      // const posts = JSON.parse(localStorage.getItem("voltaPosts") || "[]");
+      let posts = [];
 
-function mediaHTML(p) {
-  if (!p.media) return '';
-  if (p.media.startsWith('data:video')) {
-    return `<video src="${p.media}" controls style="width:100%;height:190px;object-fit:cover;background:#000;"></video>`;
-  }
-  if (p.media.startsWith('data:image')) {
-    return `<img src="${p.media}" style="width:100%;height:190px;object-fit:cover;">`;
-  }
-  return '';
-}
-
-feed.innerHTML = posts.length ? posts.map((p, i) => `
-  <div style="background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+      function mediaHTML(p) {
+        if (!p.media) return "";
+        if (p.media.startsWith("data:video")) {
+          return `<video src="${p.media}" controls style="width:100%;height:190px;object-fit:cover;background:#000;"></video>`;
+        }
+        if (p.media.startsWith("data:image")) {
+          return `<img src="${p.media}" style="width:100%;height:190px;object-fit:cover;">`;
+        }
+        return "";
+      }
+      function renderPosts() {
+        feed.innerHTML = posts.length
+          ? posts
+              .map(
+                (p, i) => `
+  <div style="background:#fff;border-radius:10px;overflow:hidden;height:420px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.15);">
     ${mediaHTML(p)}
     <div style="padding:12px;">
+      <h3 style="margin:0 0 6px;font-size:18px;line-height:1.25;height:45px;overflow:hidden;">${p.headline || "No headline"}</h3>
       <b>${p.fullName}</b><br>
-      <small>${p.community} • ${p.district || 'Akatsi North'}</small><br>
+      <small>${p.community} • ${p.district || "Akatsi North"}</small><br>
       <small>${p.date}</small>
-      <p>${p.comment}</p>
+      <p style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${p.comment}</p>
+<button onclick="openPost(${i})" style="background:none;border:none;color:#1d4ed8;font-weight:bold;padding:0;cursor:pointer;">Read more</button>
       <button onclick="deletePost(${i})" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">Delete</button>
-    </div>
+    <button onclick="editPost(${i})" style="background:#f59e0b;color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;margin-right:8px;">Edit</button>
+      </div>
   </div>
-`).join('') : '<p style="padding:16px;">No news yet. Click a district to post.</p>';
+`,
+              )
+              .join("")
+          : '<p style="padding:16px;">No news yet. Click a district to post.</p>';
+      }
+      fetch("http://localhost:5000/api/news")
+        .then((r) => r.json())
+        .then((data) => {
+          posts = data;
+          renderPosts();
+        });
 
-function deletePost(i) {
-  if (!confirm('Delete this news?')) return;
-  posts.splice(i, 1);
-  localStorage.setItem('voltaPosts', JSON.stringify(posts));
-  location.reload();
-}
-</script>
+      function deletePost(i) {
+        if (!confirm("Delete this news?")) return;
+        let token = localStorage.getItem("token");
+        const send = () =>
+          fetch("http://localhost:5000/api/news/" + posts[i]._id, {
+            method: "DELETE",
+            headers: { Authorization: "Bearer " + token },
+          })
+            .then((r) => r.json())
+            .then((d) => {
+              alert(d.message || "Deleted");
+              location.reload();
+            });
+        if (token) send();
+        else {
+          const phone = prompt("Marketplace phone number:");
+          const password = prompt("Marketplace password:");
+          fetch("http://localhost:5000/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone, password }),
+          })
+            .then((r) => r.json())
+            .then((d) => {
+              if (!d.token) return alert(d.message || "Login failed");
+              token = d.token;
+              localStorage.setItem("token", token);
+              send();
+            });
+        }
+      }
+
+      function openPost(i) {
+        const p = posts[i];
+        document.getElementById("popHeadline").textContent =
+          p.headline || "No headline";
+        document.getElementById("popMeta").textContent =
+          p.fullName + " • " + p.community + " • " + (p.time || "");
+        document.getElementById("popImage").src = p.media || "";
+        document.getElementById("popImage").style.display = p.image
+          ? "block"
+          : "none";
+        document.getElementById("popStory").textContent = p.comment;
+        document.getElementById("newsPopup").style.display = "flex";
+      }
+      function closePost() {
+        document.getElementById("newsPopup").style.display = "none";
+      }
+      function editPost(i) {
+        const headline = prompt("Edit headline:", posts[i].headline || "");
+        if (headline === null) return;
+        const story = prompt("Edit news story:", posts[i].comment || "");
+        if (story === null) return;
+        posts[i].headline = headline.trim();
+        posts[i].comment = story.trim();
+        localStorage.setItem("voltaPosts", JSON.stringify(posts));
+        location.reload();
+      }
+    </script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
       crossorigin="anonymous"
     ></script>
+    <div
+      id="newsPopup"
+      onclick="if (event.target === this) closePost();"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      "
+    >
+      <div
+        style="
+          background: white;
+          max-width: 700px;
+          width: 100%;
+          max-height: 90vh;
+          overflow: auto;
+          border-radius: 14px;
+          padding: 20px;
+        "
+      >
+        <button
+          onclick="closePost()"
+          style="
+            float: right;
+            border: none;
+            background: #eee;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 18px;
+            cursor: pointer;
+          "
+        >
+          ×
+        </button>
+        <h2 id="popHeadline" style="margin-top: 0"></h2>
+        <p id="popMeta" style="color: gray"></p>
+        <img
+          id="popImage"
+          style="width: 100%; border-radius: 10px; margin-bottom: 14px"
+        />
+        <p id="popStory" style="white-space: pre-wrap; line-height: 1.6"></p>
+      </div>
+    </div>
   </body>
 </html>

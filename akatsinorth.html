@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -50,11 +50,6 @@
         background-color: #1e06fa;
         padding: 10px;
       }
-      .cr11,
-      .cr12 {
-        background-color: azure;
-        color: rgb(0, 0, 0);
-      }
       img {
         margin-right: 2px;
       }
@@ -65,28 +60,7 @@
       .post {
         display: flex;
       }
-      .input {
-        flex: 4;
-      }
-      .writeups {
-        flex: 8;
-        background-color: pink;
-      }
-      .text {
-        height: 400;
-      }
-      .submit {
-        font-size: 12px;
-        color: #fff;
-        background-color: blue;
-        border-radius: 4px;
-        padding: 5px;
-      }
-      .parent {
-        position: relative;
-        text-align: center;
-        color: white;
-      }
+
       .bottom-right {
         position: absolute;
         bottom: 10px;
@@ -125,19 +99,86 @@
         background-color: white;
         padding: 5px;
       }
-      body{font-family:Arial;margin:0;background:#f4f6f8}
-header{background:#007a3d;color:white;padding:18px;text-align:center}
-.wrap{max-width:1000px;margin:auto;padding:16px}
-.form-box{background:white;padding:18px;border-radius:12px;margin-bottom:20px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{background:#007a3d;color:white;border:0;padding:14px;width:100%;border-radius:8px;font-size:16px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.card{background:white;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:180px;object-fit:cover;background:#ddd}
-.card div{padding:14px}
-.community{color:#007a3d;font-weight:bold}
-.media{background:#eef6ff;padding:8px;border-radius:6px;font-size:14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card img{height:120px}}
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #f4f6f8;
+      }
+      header {
+        background: #007a3d;
+        color: white;
+        padding: 18px;
+        text-align: center;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: auto;
+        padding: 16px;
+      }
+      .form-box {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0 14px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #007a3d;
+        color: white;
+        border: 0;
+        padding: 14px;
+        width: 100%;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background: #ddd;
+      }
+      .card div {
+        padding: 14px;
+      }
+      .community {
+        color: #007a3d;
+        font-weight: bold;
+      }
+      .media {
+        background: #eef6ff;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .card img {
+          height: 120px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -179,77 +220,150 @@ button{background:#007a3d;color:white;border:0;padding:14px;width:100%;border-ra
         <a href="">Nyitawuta</a>
         <a href="">Zemu</a>
       </section>
-      <header><h1>AKATSI NORTH</h1><p>Community News & Media</p></header>
+      <header>
+        <h1>AKATSI NORTH</h1>
+        <p>Community News & Media</p>
+      </header>
 
-<div class="wrap">
-  <div class="form-box">
-    <h2>Submit News</h2>
-    <form id="newsForm">
+      <div class="wrap">
+        <div class="form-box">
+          <h2>Submit News</h2>
+          <form id="newsForm">
+            <label>Story Photo / Video</label>
+            <input type="file" id="media" accept="image/*,video/*" required />
 
-      <label>Story Photo / Video</label>
-      <input type="file" id="media" accept="image/*,video/*" required>
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="e.g. Hubert Bonney"
+              required
+            />
 
-      <label>Full Name</label>
-      <input type="text" id="fullName" placeholder="e.g. Hubert Bonney" required>
+            <label>Community</label>
 
-      <label>Community</label>
-      <select id="community" required>
-        <option value="">Select Community</option>
-        <!-- KEEP ALL YOUR EXISTING COMMUNITY OPTIONS HERE -->
-        <option>Amule</option><option>Atiglime</option>
-        <option>Dakpa</option><option>Dzalele</option>
-        <option>Bame</option><option>Dzrekope</option>
-        <option>Fiave</option><option>Kpeduhoe</option>
-        <option>Posumonu</option><option>Xevi</option>
-        <option>Dzayime</option><option>Agordza</option>
-        <option>Kpedome</option><option>Gbogblakope</option>
-        <option>Kpota</option><option>Legetsi</option>
-        <option>Matsrikasa</option><option>Avevoe</option>
-        <option>Atsigborvi</option><option>Hadave</option>
-      </select>
+            <select id="community" required>
+              <option value="">Select Community</option>
+              <!-- KEEP ALL YOUR EXISTING COMMUNITY OPTIONS HERE -->
+              <option>Amule</option>
+              <option>Atiglime</option>
+              <option>Afiadenyigba</option>
+              <option>Dakpa</option>
+              <option>Dzalele</option>
+              <option>Avevi</option>
+              <option>Bame</option>
+              <option>Dzrekope</option>
+              <option>Etekope</option>
+              <option>Fiave</option>
+              <option>Kpeduhoe</option>
+              <option>Kpegbadza</option>
+              <option>Posumonu</option>
+              <option>Xevi</option>
+              <option>Havi</option>
+              <option>Dzayime</option>
+              <option>Agordza</option>
+              <option>Seva</option>
+              <option>Kpedome</option>
+              <option>Gborglakope</option>
+              <option>Adzigo</option>
+              <option>Kpota</option>
+              <option>Legetsi</option>
+              <option>Dzadzepe</option>
+              <option>Matsrikasa</option>
+              <option>Avevoe</option>
+              <option>Wuata</option>
+              <option>Atsigborvi</option>
+              <option>Hadave</option>
+              <option>Nudowukorpe</option>
+              <option>Agormor</option>
+              <option>Nyitawuta</option>
+              <option>Zemu</option>
+            </select>
 
-      <label>News Story</label>
-      <textarea id="comment" placeholder="Write the news here..." required></textarea>
+            <label>Headline</label>
+<input
+  id="headline"
+  placeholder="Write headline here..."
+  required
+/>
 
-      <button type="submit" class="btn">Post News</button>
-    </form>
-  </div>
-</div>
+            <label>News Story</label>
+            <textarea
+              id="comment"
+              placeholder="Write the news here..."
+              required
+            ></textarea>
 
-<script>
-document.getElementById('newsForm').addEventListener('submit', e => {
-  e.preventDefault();
+            <button
+              type="submit"
+              class="btn"
+              style="color: #fff; background-color: blue"
+            >
+              Post News
+            </button>
+          </form>
+        </div>
+      </div>
 
-  const file = document.getElementById('media').files[0];
-  const reader = new FileReader();
+      <script>
+        document.getElementById("newsForm").addEventListener("submit", (e) => {
+          e.preventDefault();
 
-  reader.onload = () => {
-    const post = {
-      fullName: document.getElementById('fullName').value.trim(),
-      community: document.getElementById('community').value,
-      comment: document.getElementById('comment').value.trim(),
-      media: reader.result,
-      district: 'Akatsi North',
-      date: new Date().toLocaleString()
-    };
+          const file = document.getElementById("media").files[0];
+          const reader = new FileReader();
 
-    const posts = JSON.parse(localStorage.getItem('voltaPosts') || '[]');
-    posts.unshift(post);
+          reader.onload = () => {
+            const post = {
+              fullName: document.getElementById("fullName").value.trim(),
+              headline: document.getElementById("headline").value.trim(),
+              community: document.getElementById("community").value,
+              comment: document.getElementById("comment").value.trim(),
+              media: reader.result,
+              district: "Akatsi North",
+              date: new Date().toLocaleString(),
+            };
 
-    try {
-      localStorage.setItem('voltaPosts', JSON.stringify(posts));
-    } catch {
-      alert('Photo/video too large. Use a smaller one.');
-      return;
-    }
+            let token = localStorage.getItem("token");
+const send = () =>
+  fetch("http://localhost:5000/api/news", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+    body: JSON.stringify(post),
+  })
+    .then((r) => r.json())
+    .then((d) => {
+      if (d._id) {
+        alert("Posted successfully!");
+        window.location.href = "volta.html";
+      } else alert(d.message || "Failed to post");
+    });
 
-    alert('Posted successfully!');
-    window.location.href = 'volta.html';
-  };
+if (token) send();
+else {
+  const phone = prompt("Marketplace phone number:");
+  const password = prompt("Marketplace password:");
+  fetch("http://localhost:5000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone, password }),
+  })
+    .then((r) => r.json())
+    .then((d) => {
+      if (!d.token) return alert(d.message || "Login failed");
+      token = d.token;
+      localStorage.setItem("token", token);
+      send();
+    });
+}
 
-  reader.readAsDataURL(file);
-});
-</script>
+}
+
+          reader.readAsDataURL(file);
+        });
+      </script>
     </div>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
