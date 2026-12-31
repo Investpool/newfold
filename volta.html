@@ -258,14 +258,14 @@
           ? posts
               .map(
                 (p, i) => `
-  <div style="background:#fff;border-radius:10px;overflow:hidden;height:420px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.15);">
+  <div style="background:#fff;border-radius:10px;overflow:hidden;min-height:420px;height:auto;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.15);">
     ${mediaHTML(p)}
     <div style="padding:12px;">
       <h3 style="margin:0 0 6px;font-size:18px;line-height:1.25;height:45px;overflow:hidden;">${p.headline || "No headline"}</h3>
       <b>${p.fullName}</b><br>
       <small>${p.community} • ${p.district || "Akatsi North"}</small><br>
       <small>${p.date}</small>
-      <p style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${p.comment}</p>
+      <p style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${p.comment.replace(/<[^>]*>/g,' ')}</p>
 <button onclick="openPost(${i})" style="background:none;border:none;color:#1d4ed8;font-weight:bold;padding:0;cursor:pointer;">Read more</button>
       <button onclick="deletePost(${i})" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">Delete</button>
     <button onclick="editPost(${i})" style="background:#f59e0b;color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;margin-right:8px;">Edit</button>
@@ -331,16 +331,25 @@
       function closePost() {
         document.getElementById("newsPopup").style.display = "none";
       }
-      function editPost(i) {
-        const headline = prompt("Edit headline:", posts[i].headline || "");
-        if (headline === null) return;
-        const story = prompt("Edit news story:", posts[i].comment || "");
-        if (story === null) return;
-        posts[i].headline = headline.trim();
-        posts[i].comment = story.trim();
-        localStorage.setItem("voltaPosts", JSON.stringify(posts));
-        location.reload();
-      }
+     async function editPost(i) {
+  const headline = prompt("Edit headline:", posts[i].headline || "");
+  if (headline === null) return;
+  const story = prompt("Edit news story:", posts[i].comment || "");
+  if (story === null) return;
+
+  const token = localStorage.getItem("token");
+  const res = await fetch("https://ghmarkets.onrender.com/api/news/" + posts[i]._id, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({ headline: headline.trim(), comment: story.trim() })
+  });
+
+  if (!res.ok) return alert("Edit failed: " + res.status);
+  location.reload();
+}
     </script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"

@@ -282,11 +282,11 @@
             </select>
 
             <label>Headline</label>
-<input
-  id="headline"
-  placeholder="Write headline here..."
-  required
-/>
+            <input
+              id="headline"
+              placeholder="Write headline here..."
+              required
+            />
 
             <label>News Story</label>
             <textarea
@@ -325,42 +325,41 @@
             };
 
             let token = localStorage.getItem("token");
-const send = () =>
-  fetch("https://ghmarkets.onrender.com/api/news", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + token,
-    },
-    body: JSON.stringify(post),
-  })
-    .then((r) => r.json())
-    .then((d) => {
-      if (d._id) {
-        alert("Posted successfully!");
-        window.location.href = "volta.html";
-      } else alert(d.message || "Failed to post");
-    });
+            const send = () =>
+              fetch("https://ghmarkets.onrender.com/api/news", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: "Bearer " + token,
+                },
+                body: JSON.stringify(post),
+              })
+                .then((r) => r.json())
+                .then((d) => {
+                  if (d._id) {
+                    alert("Posted successfully!");
+                    window.location.href = "volta.html";
+                  } else alert(d.message || "Failed to post");
+                });
 
-if (token) send();
-else {
-  const phone = prompt("Marketplace phone number:");
-  const password = prompt("Marketplace password:");
-  fetch("https://ghmarkets.onrender.com/api/auth/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ phone, password }),
-  })
-    .then((r) => r.json())
-    .then((d) => {
-      if (!d.token) return alert(d.message || "Login failed");
-      token = d.token;
-      localStorage.setItem("token", token);
-      send();
-    });
-}
-
-}
+            if (token) send();
+            else {
+              const phone = prompt("Marketplace phone number:");
+              const password = prompt("Marketplace password:");
+              fetch("https://ghmarkets.onrender.com/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ phone, password }),
+              })
+                .then((r) => r.json())
+                .then((d) => {
+                  if (!d.token) return alert(d.message || "Login failed");
+                  token = d.token;
+                  localStorage.setItem("token", token);
+                  send();
+                });
+            }
+          };
 
           reader.readAsDataURL(file);
         });
@@ -373,4 +372,3 @@ else {
     ></script>
   </body>
 </html>
-
